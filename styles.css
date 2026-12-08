@@ -112,30 +112,6 @@ a, a:hover, a:focus, a:active { text-decoration: none; }
 .lang:active { transform: scale(.96); }
 .lang[lang='en'] { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; }
 
-/* Music button: appears once a song is playing. */
-.sound {
-  position: fixed;
-  z-index: 12;
-  right: 12px;
-  bottom: max(12px, env(safe-area-inset-bottom));
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid rgb(201 161 95 / .75);
-  border-radius: 50%;
-  background: rgb(250 229 207 / .92);
-  color: var(--wine);
-  cursor: pointer;
-}
-.sound svg { width: 20px; height: 20px; }
-.sound .off { display: none; }
-.sound[aria-pressed='true'] .on { display: none; }
-.sound[aria-pressed='true'] .off { display: block; }
-
-/* Envelope ------------------------------------------------------------- */
-
 .envelope { display: none; }
 
 .js .envelope {

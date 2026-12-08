@@ -56,7 +56,6 @@
       empty: 'Be the first to leave a wish.',
       more: 'Show more wishes',
       notReady: 'Messages open soon.',
-      mute: 'Turn music off', unmute: 'Turn music on',
       switchTo: 'العربية', switchLang: 'ar', switchLabel: 'التبديل إلى العربية'
     },
     ar: {
@@ -101,7 +100,6 @@
       empty: 'كن أول من يترك تهنئة.',
       more: 'عرض المزيد من التهاني',
       notReady: 'ستتاح التهاني قريبًا.',
-      mute: 'إيقاف الموسيقى', unmute: 'تشغيل الموسيقى',
       switchTo: 'English', switchLang: 'en', switchLabel: 'Switch to English'
     }
   };
@@ -136,7 +134,6 @@
     document.getElementById('other-cal').href = t.icsFile;
 
     shareStatus.textContent = '';
-    updateSoundLabel();
     if (typeof renderWishes === 'function') renderWishes();
     updateCountdown();
   }
@@ -145,45 +142,6 @@
     var next = TEXT[lang].switchLang;
     try { localStorage.setItem('lang', next); } catch (e) { /* Private browsing: the choice lasts until reload. */ }
     applyLanguage(next);
-  });
-
-  /* Music: assets/music.mp3 starts on the tap that opens the envelope. Without that file, nothing shows. */
-
-  var music = document.getElementById('music');
-  var sound = document.getElementById('sound');
-  var muted = false;
-
-  function updateSoundLabel() {
-    sound.setAttribute('aria-pressed', String(muted));
-    sound.setAttribute('aria-label', muted ? TEXT[lang].unmute : TEXT[lang].mute);
-  }
-
-  function startMusic() {
-    music.volume = 0;
-    var playing = music.play();
-    if (playing) playing.catch(function () { /* No music file yet, or the browser refused. */ });
-    var fade = setInterval(function () {
-      music.volume = Math.min(0.7, music.volume + 0.05);
-      if (music.volume >= 0.7) clearInterval(fade);
-    }, 200);
-  }
-
-  music.addEventListener('playing', function () { sound.hidden = false; });
-
-  sound.addEventListener('click', function () {
-    muted = !muted;
-    if (muted) music.pause(); else music.play();
-    updateSoundLabel();
-  });
-
-  // Stop when the guest leaves the page, and carry on when they return.
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) {
-      music.pause();
-    } else if (!muted && root.classList.contains('opening')) {
-      var resumed = music.play();
-      if (resumed) resumed.catch(function () {});
-    }
   });
 
   /* Envelope */
@@ -196,7 +154,6 @@
 
   function openEnvelope() {
     var box = seal.getBoundingClientRect();
-    startMusic();
     root.classList.add('opening');
     root.classList.remove('sealed');
     main.inert = false;
